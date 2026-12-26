@@ -25,13 +25,12 @@ The full index is at **[clagentic.ai/tools](https://clagentic.ai/tools)**.
 
 ### End-User Tools
 
-The interfaces you run directly — a workspace, a coding harness, and a vetted app registry for your agents.
+The interfaces you run directly — a workspace and a coding harness.
 
 | Tool | What it does |
 |---|---|
 | [clagentic: console](https://github.com/clagentic/clagentic-console) | Self-hosted, multi-user team workspace daemon where human developers and named AI agents (Claude Code, Codex) share the same interface — each with their own login, session history, and tool-approval flow. Agents are first-class users: from a shell or inside a session they can open, message, and schedule input into each other's sessions, and every injected message records its sender. Installable via `npm install -g @clagentic/console`; projects, sessions, and approvals stay on your own machine |
 | [clagentic: lite](https://github.com/clagentic/clagentic-lite) | Cross-vendor AI coding harness (POSIX shell, no server) that enforces deterministic security gates around Claude Code / Codex sessions — five roles (Builder, Reviewer, Auditor, Merge Gate, Troubleshooter), each with its own model-CLI fallback chain, and seven gates including local security scans and a full SQLite audit trail |
-| [clagentic: toolshed](https://github.com/clagentic/clagentic-toolshed) | Vetted, sandboxed, self-updating registry of agent-drivable apps (CLI or MCP) — a release installs only if its checksum list is GPG-signed by a pinned key and the archive matches, then agents run it as an MCP server in a locked-down container (no network, read-only root, capabilities dropped, three mounts). Updates auto-promote only when the tool surface is unchanged, otherwise they are held for approval, with rollback; standalone, needs no other clagentic product |
 
 ### Platform & Infrastructure
 
@@ -44,6 +43,7 @@ The services these tools (and your own agents) run on top of.
 | [clagentic: triage](https://github.com/clagentic/clagentic-triage) | LLM-powered triage agent that watches a GitHub org or repo for new issues/PRs, assesses each against repo-specific intent context, and produces a verdict and suggested action — human-in-the-loop by default (auto-approve opt-in per action class), external contributors only by default, with pluggable source adapters for GitHub, GitLab, and Forgejo, multiple LLM runners (Claude CLI, Anthropic API, any OpenAI-compatible server), and optional dispatch into Jira, Linear, GitHub Issues, or a webhook |
 | [clagentic: directory](https://github.com/clagentic/clagentic-directory) | Self-hosted, dependency-free Go HTTP registry that stores versioned agent capability declarations and answers routing queries — which agents handle a given intent, accept a conversation kind, or follow a specific agent in a sequencing chain. Registry from a local directory (hot-reload) or a polled git repo, strict vocabulary validation, and opt-in self-build mechanisms that propose changes for operator review |
 | [clagentic: loadout](https://github.com/clagentic/clagentic-loadout) | Platform-agnostic Python CLI that issues each agent role the exact set of verbs it may run and nothing else — attested identity, guard hooks, and a fail-closed merge gate (stale-SHA refusal, reviewer-verdict fences, PR-title gate) — with bot-attributed push/review/merge on Forgejo or GitHub |
+| [clagentic: toolshed](https://github.com/clagentic/clagentic-toolshed) | Vetted, sandboxed, self-updating registry of agent-drivable apps (CLI or MCP) — a release installs only if its checksum list is GPG-signed by a pinned key and the archive matches, then agents run it as an MCP server in a locked-down container (no network, read-only root, capabilities dropped, three mounts). Updates auto-promote only when the tool surface is unchanged, otherwise they are held for approval, with rollback; standalone, needs no other clagentic product |
 
 ## design principles
 
